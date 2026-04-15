@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Blend Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="welcomePopup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-icon">✨</div>
+            <h2>Welcome, Guest!</h2>
+            <p>
+                The <strong>Emotion Blend Analyzer</strong> uses Machine Learning to look beyond 
+                simple sentiments. It identifies primary and secondary emotions in your text 
+                to uncover complex "blends" like Bittersweetness or Melancholy.
+            </p>
+            <button class="popup-btn" onclick="closePopup()">Get Started</button>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header>
+            <p class="welcome-text">Welcome, <span>Guest</span></p>
+            <h1>Emotion Blend Analyzer</h1>
+            <p class="tagline">Uncover the hidden layers of sentiment in your writing.</p>
+        </header>
+
+        <main>
+            <div class="input-section card">
+                <textarea id="textInput" placeholder="How are you feeling today? Write a few sentences..."></textarea>
+                <button id="analyzeBtn" onclick="analyzeText()">Analyze Emotions</button>
+            </div>
+
+            <div id="result" class="result-section">
+                </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
